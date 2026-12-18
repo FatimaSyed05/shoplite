@@ -1,0 +1,2 @@
+# shoplite
+Static Web App
