@@ -1,0 +1,16 @@
+{
+  "name": "shoplite",
+  "version": "1.0.0",
+  "description": "ShopLite catalogue: Express API + static frontend on Azure Cosmos DB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@azure/cosmos": "^4.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
