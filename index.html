@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopLite Catalogue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>ShopLite catalogue</h1>
+    <p class="sub">Products stored in Azure Cosmos DB, partitioned by category.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Add a product</h2>
+      <form id="product-form" novalidate>
+        <input type="hidden" id="edit-id" />
+        <input type="hidden" id="edit-category" />
+
+        <label>Name
+          <input id="name" type="text" placeholder="Wireless Mouse" required />
+        </label>
+        <label>Category
+          <input id="category" type="text" list="category-list" placeholder="Electronics" required />
+          <datalist id="category-list"></datalist>
+        </label>
+        <label>Price (Rs.)
+          <input id="price" type="number" min="0" step="1" placeholder="2500" required />
+        </label>
+        <label>Sizes <span class="hint">optional, comma separated</span>
+          <input id="sizes" type="text" placeholder="S, M, L" />
+        </label>
+        <label class="check">
+          <input id="inStock" type="checkbox" checked /> In stock
+        </label>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" id="save-btn" class="primary">Add product</button>
+          <button type="button" id="cancel-btn" class="ghost" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Products</h2>
+        <label class="filter">Category
+          <select id="filter"><option value="">All categories</option></select>
+        </label>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th class="num">Price</th><th>Stock</th><th>Sizes</th><th><span class="sr">Actions</span></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
